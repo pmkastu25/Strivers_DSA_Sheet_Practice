@@ -114,6 +114,45 @@ public class sorting {
         merge(arr, low, mid, high);
     }
 
+    public static int partitionIndex(int arr[], int low, int high){
+        int pivot = arr[low]; //first element
+        int i = low;
+        int j = high;
+
+        while(i < j){
+            while((arr[i] <= pivot) && (i <= high)){   //Check for greater element than Pivot
+                i++;
+            }
+
+            while((arr[j] > pivot) && (j >= low)){    //Check for smaller element than Pivot
+                j--;
+            }
+
+            //Swap Smaller and Greater Element such that we get(smaller)(pivot)(greater)
+            if(j > i){
+                int temp = arr[j];
+                arr[j] = arr[i];
+                arr[i] = temp;
+            }
+        }
+
+        //At this point we have j = pivot_index 
+        //Swap Pivot and first element;
+        int temp = arr[low]; 
+        arr[low] = arr[j];
+        arr[j] = temp;
+
+        return j;
+    }
+
+    public static void quickSort(int arr[], int low, int high){
+        if(low < high){
+            int p_Index = partitionIndex(arr, low, high); //Return Pivot_index after arranging elements as (smaller) (pivot) (Greater)
+            quickSort(arr, low, p_Index-1);
+            quickSort(arr, p_Index+1, high);
+        }
+    }
+
     public static void main(String[] args){
         //Sorting 1
         int arr[] = {2,7,5,6};
@@ -138,5 +177,11 @@ public class sorting {
         int arr3[] = {3,2,4,1,6,7,8};
         mergeSort(arr3, 0, arr3.length-1);
         printArr(arr3);
+
+        System.out.println();
+
+        int arr4[] = {1,3,5,2,5,6,4,3};
+        quickSort(arr4, 0, arr4.length-1);
+        printArr(arr4);
     }
 }
