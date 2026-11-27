@@ -45,13 +45,22 @@ class hashing{
         System.out.println(hash2[s.charAt(7)]); //f
 
         //Using HashMap
-
-        HashMap<Integer, Integer> hm = new HashMap<>();
+        //number
+        HashMap<Integer, Integer> hm = new HashMap<>(); //stores values in sorted order
 
         for(int i=0; i<arr.length; i++){
             hm.put(arr[i], hm.getOrDefault(arr[i], 0)+1);
         }
 
         System.out.println(hm);
+
+        //character
+        HashMap<Character, Integer> hm1 = new HashMap<>(); //stores values in sorted order
+
+        for(int i=0; i<s.length(); i++){
+            hm1.put(s.charAt(i), hm1.getOrDefault(s.charAt(i), 0)+1);
+        }
+
+        System.out.println(hm1);
     }
 }
