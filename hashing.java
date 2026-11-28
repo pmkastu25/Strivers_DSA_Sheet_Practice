@@ -1,3 +1,5 @@
+import java.util.HashMap;
+
 class hashing{
     public static void main(String[] args){
         //number hashing
@@ -33,7 +35,7 @@ class hashing{
         String s1 = "abcdacdfg";
 
         for(int i=0; i<s1.length(); i++){
-            hash2[s1.charAt(i)]++;
+            hash2[s1.charAt(i)]++; //auto converts (character) itself into ASCII or integer value
         }
 
         System.out.println("Character Hashing 256 characters");
@@ -41,5 +43,15 @@ class hashing{
         System.out.println(hash2[s.charAt(2)]); //c
         System.out.println(hash2[s.charAt(3)]); //d
         System.out.println(hash2[s.charAt(7)]); //f
+
+        //Using HashMap
+
+        HashMap<Integer, Integer> hm = new HashMap<>();
+
+        for(int i=0; i<arr.length; i++){
+            hm.put(arr[i], hm.getOrDefault(arr[i], 0)+1);
+        }
+
+        System.out.println(hm);
     }
 }
