@@ -129,11 +129,11 @@ class recursionBasics{
     }
 
     public static int fib(int n){
-        if(n == 0 || n == 1){
+        if(n <= 1){
             return n;
         }
         
-        return  fib(n-1)+fib(n-2);
+        return fib(n-1)+fib(n-2); //Always fib(n-1) will be called first and ended then fib(n-2) i.e next call occurs;
     }
 
      public static int digSum(int num){
@@ -248,7 +248,8 @@ class recursionBasics{
 
         System.out.println("Sum of first N numbers by Functional Way: "+sumofFirstN2(6));
 
-        System.out.println("\nFibonacci of number is: "+ fib(5));
+        int f = 5;
+        System.out.println("\n"+f+"th Fibonacci of number is: "+ fib(f));
 
         System.out.println("\nSum of Digits of a given number: "+ addDigits(529));
 
