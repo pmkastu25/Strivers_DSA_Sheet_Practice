@@ -62,7 +62,7 @@ class recursionBasics{
     //     reverseArray(arr, idx-1);
     // }
 
-    public static void swap(int arr[], int l, int r){
+    public static void swap(int arr[], int l, int r){ //pass array by reference
         int temp = arr[l];
         arr[l] = arr[r];
         arr[r] = temp;
@@ -86,7 +86,7 @@ class recursionBasics{
         reverseArray(arr, i+1, n);
     }
 
-    public static boolean isPalindrome(String st, int idx, StringBuilder revSt){
+    public static boolean isPalindrome1(String st, int idx, StringBuilder revSt){
         if(idx == 0){
            revSt.append(st.charAt(idx));
            if(revSt.toString().equals(st)){
@@ -94,7 +94,19 @@ class recursionBasics{
            }
            return false;
         }
-        return isPalindrome(st, idx-1, revSt.append(st.charAt(idx)));
+        return isPalindrome1(st, idx-1, revSt.append(st.charAt(idx)));
+    }
+
+    public static boolean isPalin(String s, int i, int n){
+        if(i >= n/2){
+            return true;
+        }
+
+        if(s.charAt(i) != s.charAt(n-i-1)){
+            return false;
+        }
+
+        return isPalin(s, i+1, n);
     }
 
     //Parameterized way
@@ -221,8 +233,11 @@ class recursionBasics{
 
         String st = "radar";
         String st1 = "soap";
-        System.out.println(st+" is Palindrome or not?: "+ isPalindrome(st, st.length()-1, new StringBuilder("")));
-        System.out.println(st1+ " is Palindrome or not?: "+ isPalindrome(st1, st1.length()-1, new StringBuilder("")));
+        System.out.println(st+" is Palindrome or not?: "+ isPalindrome1(st, st.length()-1, new StringBuilder("")));
+        System.out.println(st1+ " is Palindrome or not?: "+ isPalindrome1(st1, st1.length()-1, new StringBuilder("")));
+
+        System.out.println(st+" is Palindrome or not (using functional Way)?: "+ isPalin(st, 0, st.length()));
+        System.out.println(st1+ " is Palindrome or not (using functional Way)?: "+ isPalin(st1, 0, st1.length()));
 
         // System.out.println("Sum of First N numbers: ");
 
