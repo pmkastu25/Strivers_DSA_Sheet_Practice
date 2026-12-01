@@ -68,13 +68,22 @@ class recursionBasics{
         arr[r] = temp;
     }
 
-    //Functional Way
+    //Functional Way - two pointers
     public static void reverseArray(int arr[], int l, int r){
-        if(l > r){
+        if(l >= r){
             return;
         }
         swap(arr, l, r);
         reverseArray(arr, l+1, r-1);
+    }
+
+    //Functional Way - single pointers
+    public static void reverseArray2(int arr[], int i, int n){
+        if(i >= n/2){
+            return;
+        }
+        swap(arr, i, n-i-1);
+        reverseArray(arr, i+1, n);
     }
 
     public static boolean isPalindrome(String st, int idx, StringBuilder revSt){
@@ -192,11 +201,20 @@ class recursionBasics{
 
         System.out.println("\nFactorial of a number is: "+ fact(5));
 
-        System.out.println("Reverse of the array is: ");
+        System.out.println("Reverse of the array using two pointers is: ");
         int arr[] = {1,2,6,7};
         reverseArray(arr, 0, arr.length-1);
         for(int i=0; i<arr.length; i++){
             System.out.print(arr[i]+" ");
+        }
+
+        System.out.println();
+
+        System.out.println("Reverse of the array using single pointer is: ");
+        int arr1[] = {1,5,8,9};
+        reverseArray(arr1, 0, arr1.length-1);
+        for(int i=0; i<arr1.length; i++){
+            System.out.print(arr1[i]+" ");
         }
 
         System.out.println();
