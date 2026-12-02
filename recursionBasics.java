@@ -44,6 +44,7 @@ class recursionBasics{
     //     printSumOfFirstN(idx+1, num, sum+idx);
     // }
 
+    //Functional Way
     public static int fact(int n){
         if(n == 0){
             return 1;
@@ -52,13 +53,28 @@ class recursionBasics{
         return n * fact(n-1);
     }
 
-    public static void reverseArray(int arr[], int idx){
-        if(idx == 0){
-            System.out.print(arr[idx]+" ");
+    // public static void reverseArray(int arr[], int idx){
+    //     if(idx == 0){
+    //         System.out.print(arr[idx]+" ");
+    //         return;
+    //     }
+    //     System.out.print(arr[idx]+" ");
+    //     reverseArray(arr, idx-1);
+    // }
+
+    public static void swap(int arr[], int l, int r){
+        int temp = arr[l];
+        arr[l] = arr[r];
+        arr[r] = temp;
+    }
+
+    //Functional Way
+    public static void reverseArray(int arr[], int l, int r){
+        if(l > r){
             return;
         }
-        System.out.print(arr[idx]+" ");
-        reverseArray(arr, idx-1);
+        swap(arr, l, r);
+        reverseArray(arr, l+1, r-1);
     }
 
     public static boolean isPalindrome(String st, int idx, StringBuilder revSt){
@@ -177,9 +193,11 @@ class recursionBasics{
         System.out.println("\nFactorial of a number is: "+ fact(5));
 
         System.out.println("Reverse of the array is: ");
-
         int arr[] = {1,2,6,7};
-        reverseArray(arr, arr.length-1);
+        reverseArray(arr, 0, arr.length-1);
+        for(int i=0; i<arr.length; i++){
+            System.out.print(arr[i]+" ");
+        }
 
         System.out.println();
 
