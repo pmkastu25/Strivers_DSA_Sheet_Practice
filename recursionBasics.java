@@ -34,15 +34,15 @@ class recursionBasics{
         System.out.print(idx + " "); //print after call to backtrack ...//similar logic to print from N to 1
     }
 
-    public static void printSumOfFirstN(int idx, int num, int sum){
-        if(idx == num){
-            sum += idx;
-            System.out.print("Sum of First N numbers: "+ sum);
-            return;
-        }
+    // public static void printSumOfFirstN(int idx, int num, int sum){
+    //     if(idx == num){
+    //         sum += idx;
+    //         System.out.print("Sum of First N numbers: "+ sum);
+    //         return;
+    //     }
 
-        printSumOfFirstN(idx+1, num, sum+idx);
-    }
+    //     printSumOfFirstN(idx+1, num, sum+idx);
+    // }
 
     public static int fact(int n){
         if(n == 0){
@@ -70,6 +70,25 @@ class recursionBasics{
            return false;
         }
         return isPalindrome(st, idx-1, revSt.append(st.charAt(idx)));
+    }
+
+    //Parameterized way
+    public static void sumofFirstN(int i, int sum){
+        if(i < 1){
+            System.out.println("Sum of first N numbers by Parameterized Way is: "+sum);
+            return;
+        }
+
+        sumofFirstN(i-1, sum+i);
+    }
+
+    //functional way
+    public static int sumofFirstN2(int n){
+        if(n == 0){
+            return 0;
+        }
+
+        return n + sumofFirstN2(n-1);
     }
 
     public static int fib(int n){
@@ -155,8 +174,6 @@ class recursionBasics{
 
         System.out.println();
 
-        printSumOfFirstN(1, 6, 0);
-
         System.out.println("\nFactorial of a number is: "+ fact(5));
 
         System.out.println("Reverse of the array is: ");
@@ -170,6 +187,15 @@ class recursionBasics{
         String st1 = "soap";
         System.out.println(st+" is Palindrome or not?: "+ isPalindrome(st, st.length()-1, new StringBuilder("")));
         System.out.println(st1+ " is Palindrome or not?: "+ isPalindrome(st1, st1.length()-1, new StringBuilder("")));
+
+        // System.out.println("Sum of First N numbers: ");
+
+        // printSumOfFirstN(1, 6, 0);
+
+         //Parameterized Way
+        sumofFirstN(6, 0);
+
+        System.out.println("Sum of first N numbers by Functional Way: "+sumofFirstN2(6));
 
         System.out.println("\nFibonacci of number is: "+ fib(5));
 
