@@ -33,6 +33,20 @@ public class dynamicProgramming {
 
         return dp1[n];
     }
+
+    //Space-Optimized O(N)
+    public static int fibSpaceOptimized(int n){
+        int prev2 = 0;
+        int prev = 1;
+
+        for(int i=2; i<=n; i++){
+            int curr_i = prev2 + prev;
+            prev2 = prev;
+            prev = curr_i;
+        }
+
+        return prev;
+    }
     public static void main(String args[]){
         //Recursion - Fibonacci 
         System.out.println(fib(5));
@@ -54,5 +68,11 @@ public class dynamicProgramming {
         for(int i=0; i<dp1.length; i++){
             System.out.print(dp1[i]+" ");
         }
+
+        System.out.println();
+        //Space Optimized - Fibonacci
+        System.out.println(fibSpaceOptimized(5));
+
+        System.out.println("--------------------------------------------------------------------------------------------");
     }
 }
