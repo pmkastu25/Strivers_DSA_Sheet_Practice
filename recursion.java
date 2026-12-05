@@ -210,6 +210,77 @@ class recursion{
         printAllSubsequences(arr, idx+1, li);
     }
 
+    public static void printAllSubseqSumEqualK(int idx, int arr[], ArrayList<Integer> li, int k, int sum){
+        int n = arr.length;
+        if(idx == n){
+            if(sum == k){
+                System.out.println(li);
+            }
+            return;
+        }
+
+        //Take
+        li.add(arr[idx]);
+        sum += arr[idx];
+        printAllSubseqSumEqualK(idx+1, arr, li, k, sum);
+
+        //Not take
+        li.remove(li.size()-1);
+        sum -= arr[idx];
+        printAllSubseqSumEqualK(idx+1, arr, li, k, sum);
+    }
+
+     public static boolean printOneSubseqSumEqualK(int idx, int arr[], ArrayList<Integer> li, int k, int sum){
+        int n = arr.length;
+        if(idx == n){
+            if(sum == k){
+                System.out.println(li);
+                return true;
+            }
+            return false;
+        }
+
+        //Take
+        li.add(arr[idx]);
+        sum += arr[idx];
+    
+        if(printOneSubseqSumEqualK(idx+1, arr, li, k, sum) == true){
+            return true;
+        };
+
+        //Not take
+        li.remove(li.size()-1);
+        sum -= arr[idx];
+        if(printOneSubseqSumEqualK(idx+1, arr, li, k, sum) == true){
+            return true;
+        };
+
+        return false;
+    }
+
+    public static int countSubseqSumEqualK(int idx, int arr[], int k, int sum){
+        int n = arr.length;
+        if(idx == n){
+            if(sum == k){
+                // System.out.println(li);
+                return 1;
+            }
+            return 0;
+        }
+
+        //Take
+        // li.add(arr[idx]);
+        sum += arr[idx];
+        int take = countSubseqSumEqualK(idx+1, arr, k, sum);
+
+        //Not take
+        // li.remove(li.size()-1);
+        sum -= arr[idx];
+        int notTake = countSubseqSumEqualK(idx+1, arr, k, sum);
+
+        return take + notTake;
+    }
+
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -282,5 +353,15 @@ class recursion{
         System.out.println("Printing All Subsequences(following the order of Array) of the Array: ");
         int rec[] = {3,1,2};
         printAllSubsequences(rec, 0, new ArrayList<>());
+
+        System.out.println("Printing All Subsequences whose sum is equal to k (following the order of Array) of the Array: ");
+        int seq[] = {1,2,1};
+        printAllSubseqSumEqualK(0, seq, new ArrayList<>(), 2, 0);
+
+        System.out.println("Printing Any One Subsequence whose sum is equal to k (following the order of Array) of the Array: ");
+        System.out.println(printOneSubseqSumEqualK(0, seq, new ArrayList<>(), 2, 0));
+
+        System.out.println("Count of Subsequences whose sum is equal to k (following the order of Array) of the Array: ");
+        System.out.println(countSubseqSumEqualK(0, seq, 2, 0));
     }
 }
