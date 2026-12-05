@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-class recursionBasics{
+class recursion{
     public static void printNumbers(int num){
         if(num == 0){
             return;
@@ -193,6 +193,23 @@ class recursionBasics{
         return res;
     }
 
+    //Imp Recursion Problems
+    public static void printAllSubsequences(int arr[], int idx, ArrayList<Integer> li){
+        int n = arr.length;
+        if(idx >= n){
+            System.out.println(li);
+            return;
+        }
+
+        //Take
+        li.add(arr[idx]);
+        printAllSubsequences(arr, idx+1, li);
+
+        //Not Take
+        li.remove(li.size()-1);
+        printAllSubsequences(arr, idx+1, li);
+    }
+
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -260,5 +277,10 @@ class recursionBasics{
         s.add('l');
         s.add('o');
         System.out.println(reverseString(s));
+
+        //Imp Recursion
+        System.out.println("Printing All Subsequences(following the order of Array) of the Array: ");
+        int rec[] = {3,1,2};
+        printAllSubsequences(rec, 0, new ArrayList<>());
     }
 }

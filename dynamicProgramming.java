@@ -51,7 +51,7 @@ public class dynamicProgramming {
         //Recursion - Fibonacci 
         System.out.println(fib(5));
 
-        //Memoization - Fibonacci 
+        //Memoization - Fibonacci + Climbing Stairs
         int n = 5;
         dp = new int[n+1];
         for(int i=0; i<dp.length; i++){
@@ -60,7 +60,7 @@ public class dynamicProgramming {
     
         System.out.println(fib2(5));
 
-        //By Tabulation - Fibonacci
+        //By Tabulation - Fibonacci + Climbing Stairs
         int m = 5;
         dp1 = new int[m+1];
     
@@ -70,7 +70,7 @@ public class dynamicProgramming {
         }
 
         System.out.println();
-        //Space Optimized - Fibonacci
+        //Space Optimized - Fibonacci + Climbing Stairs
         System.out.println(fibSpaceOptimized(5));
 
         System.out.println("--------------------------------------------------------------------------------------------");
