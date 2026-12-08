@@ -281,6 +281,24 @@ class recursion{
         return take + notTake;
     }
 
+    public static ArrayList<ArrayList<Integer>> ans = new ArrayList<>();
+    public static void CombinationSum(int arr[], int n, int idx, int target, ArrayList<Integer> li){
+        if(idx == n){
+            if(target == 0){
+                ans.add(new ArrayList<>(li));
+            }
+            return;
+        }
+
+        if(arr[idx] <= target){
+            li.add(arr[idx]);
+            CombinationSum(arr, n, idx, target-arr[idx], li); //pick
+            li.remove(li.size()-1);
+        }
+
+        CombinationSum(arr, n, idx+1, target, li); //not pick
+    }
+
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -363,5 +381,9 @@ class recursion{
 
         System.out.println("Count of Subsequences whose sum is equal to k (following the order of Array) of the Array: ");
         System.out.println(countSubseqSumEqualK(0, seq, 2, 0));
+
+        int candidates[] = {2,3,6,7};
+        CombinationSum(candidates, candidates.length, 0, 7, new ArrayList<>());
+        System.out.println(ans);
     }
 }
