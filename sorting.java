@@ -142,7 +142,7 @@ public class sorting {
         arr[low] = arr[j];
         arr[j] = temp;
 
-        return j;
+        return j; //return partion_idx
     }
 
     public static void quickSort(int arr[], int low, int high){

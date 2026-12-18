@@ -299,6 +299,26 @@ class recursion{
         CombinationSum(arr, n, idx+1, target, li); //not pick
     }
 
+    public static void CombiSum2(int arr[], int target, int idx, ArrayList<Integer> li, ArrayList<ArrayList<Integer>> ans){
+        if(target == 0){
+            ans.add(new ArrayList<>(li));
+            if(idx == arr.length){
+                System.out.println(ans);
+            }
+            return;
+        }
+
+        for(int i=idx; i<arr.length; i++){
+            if(i > idx && arr[i] == arr[i-1]) continue; //skip dulicates in the same sequence //not pick 
+
+            if(arr[i] > target){ break;}
+        
+            li.add(arr[i]);
+            CombiSum2(arr, target-arr[i], i+1, li, ans); //pick
+            li.remove(li.size()-1);
+        }
+    }
+
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -385,5 +405,10 @@ class recursion{
         int candidates[] = {2,3,6,7};
         CombinationSum(candidates, candidates.length, 0, 7, new ArrayList<>());
         System.out.println(ans);
+
+        System.out.println();
+        int cand[] = {1,1,1,2,2};
+        CombiSum2(cand, 4, 0, new ArrayList<>(), new ArrayList<>());
+
     }
 }
