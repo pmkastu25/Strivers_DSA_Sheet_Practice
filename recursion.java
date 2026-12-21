@@ -347,7 +347,7 @@ class recursion{
         }
     }
 
-    public static ArrayList<ArrayList<Integer>> pa = new ArrayList<>();
+    public static ArrayList<ArrayList<Integer>> pa = new ArrayList<>(); //use HashSet<List> to store unique permutations
     public static void permutations(int arr[], int map[], ArrayList<Integer> li){
         if(li.size() == arr.length){ //base condition depends on ds than its idx;
             pa.add(new ArrayList<>(li));
