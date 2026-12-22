@@ -346,6 +346,24 @@ class recursion{
             li.remove(li.size()-1);
         }
     }
+
+    public static ArrayList<ArrayList<Integer>> pa = new ArrayList<>();
+    public static void permutations(int arr[], int map[], ArrayList<Integer> li){
+        if(li.size() == arr.length){ //base condition depends on ds than its idx;
+            pa.add(new ArrayList<>(li));
+            return;
+        }
+
+        for(int i=0; i<arr.length; i++){
+            if(map[i] != 1){ //if idx is not visited or taken
+                map[i] = 1;
+                li.add(arr[i]);
+                permutations(arr, map, li); //take next index
+                map[i] = 0;
+                li.remove(li.size()-1);
+            }
+        }
+    }
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -445,5 +463,9 @@ class recursion{
         Arrays.sort(ss2);
         subsetSum2(ss2, 0, new ArrayList<>());
         System.out.println(a);
+
+        int per[] = {1,2,3};
+        permutations(per, new int[per.length], new ArrayList<>());
+        System.out.println(pa);
     }
 }
