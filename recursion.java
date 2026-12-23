@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 
 class recursion{
     public static void printNumbers(int num){
@@ -319,6 +320,32 @@ class recursion{
         }
     }
 
+    public static ArrayList<Integer> li = new ArrayList<>();
+    public static void subsetSum1(int arr[], int idx, int sum){
+        if(idx == arr.length){
+            li.add(sum);
+            return;
+        }
+
+        //pick
+        subsetSum1(arr, idx+1, sum+arr[idx]);
+        //no need to backtrack
+
+        //not pick
+        subsetSum1(arr, idx+1, sum); 
+    }
+
+    public static ArrayList<ArrayList<Integer>> a = new ArrayList<>();
+    public static void subsetSum2(int arr[], int idx, ArrayList<Integer> li){
+        a.add(new ArrayList<>(li));
+        for(int i=idx; i<arr.length; i++){
+            if(i != idx && arr[i] == arr[i-1]) continue; //skip
+
+            li.add(arr[i]);
+            subsetSum2(arr, i+1, li); //pick
+            li.remove(li.size()-1);
+        }
+    }
     public static void main(String[] args){
         System.out.println("\nPrinting numbers N to 1: ");
         printNumbers(10);
@@ -410,5 +437,13 @@ class recursion{
         int cand[] = {1,1,1,2,2};
         CombiSum2(cand, 4, 0, new ArrayList<>(), new ArrayList<>());
 
+        int sub[] = {3,1,2};
+        subsetSum1(sub, 0, 0);
+        System.out.println(li);
+
+        int ss2[] = {1,2,2};
+        Arrays.sort(ss2);
+        subsetSum2(ss2, 0, new ArrayList<>());
+        System.out.println(a);
     }
 }
